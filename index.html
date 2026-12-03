@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanza Topup</title>
+<style>
+:root{--bg:#141a3c;--panel:#1d2557;--field:#121838;--line:#2f3a7a;--text:#f2f4ff;--muted:#9aa3d6;--accent:#00f5d4;--on-accent:#032b26;--err:#ff8a8a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:24px 18px 48px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{width:100%;max-width:440px}
+h1{margin:28px 0 4px;text-align:center;font-size:34px;font-weight:800;letter-spacing:-1px}
+h2{margin:0 0 12px;font-size:19px}
+h3{margin:16px 0 8px;font-size:15px;color:var(--muted);font-weight:600}
+.sub{margin:0 0 26px;text-align:center;color:var(--muted);font-size:15px}
+.card{background:var(--panel);border-radius:22px;padding:20px}
+.card+.card{margin-top:16px}
+.tabs{display:flex;gap:6px;padding:5px;margin-bottom:6px;background:var(--field);border-radius:14px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 15px inherit;font-family:inherit}
+.tabs button.on{background:var(--accent);color:var(--on-accent)}
+label{display:block;margin:14px 0 5px;font-size:14px;color:var(--muted)}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);font-size:16px}
+input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:700 16px inherit;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.55}
+.msg{min-height:20px;margin:12px 0 0;font-size:14px;color:var(--err)}
+.msg.ok{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px;margin:0}
+.hidden{display:none}
+.hello{margin:0;font-size:22px;font-weight:700}
+.badge{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px}
+.row b{color:var(--text);text-align:right;word-break:break-all}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);text-align:left;font-family:inherit}
+.item.on{border-color:var(--accent);background:#0d3a45}
+.iname{font-weight:600;font-size:15px}
+.iprice{color:var(--accent);font-size:14px}
+.order{padding:12px 0;border-bottom:1px solid var(--line)}
+.order b{display:block}
+.order small{display:block;color:var(--muted)}
+select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);font-size:16px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mini{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);font:600 13px inherit;font-family:inherit}
+.mini.ok{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mini.bad{color:var(--err)}
+.mini:disabled{opacity:.5}
+.prow input{width:110px;padding:7px 10px;font-size:15px}
+img[src*="supaimg"]{display:block;width:100%;max-width:280px;height:auto;margin:18px auto 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px}
+input[type="file"]{width:100%;padding:10px;background:var(--field);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:14px;margin-top:5px}
+input[type="file"]::file-selector-button{padding:8px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;margin-right:10px;cursor:pointer;font-family:inherit}
+.btn.tg{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#229ED9;color:#fff;margin-top:12px}
+.btn.tg:hover{filter:brightness(1.08)}
+.btn.tg:active{transform:translateY(1px)}
+.bukti{display:block;width:90px;margin-top:8px;border-radius:8px}
+.bukti.besar{width:100%}
+.st{float:right;padding:1px 10px;border-radius:99px;background:var(--field);color:var(--accent);font-size:13px}
+img.banner{display:block;width:100%;max-width:100%;height:auto;margin:8px 0 22px;padding:0;background:none;border:0;border-radius:20px}
+html{scroll-behavior:smooth}
+#appBox{padding-bottom:76px}
+.card[id]{scroll-margin-top:12px}
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;z-index:20}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--muted);font-size:12px;text-decoration:none}
+.nav a span{font-size:20px;line-height:1}
+.nav a:active{color:var(--accent)}
+.nav .navAdmin{display:none}
+#appBox:has(#adminBox:not(.hidden)) .nav .navAdmin{display:flex}
+</style>
+</head>
+<body>
+
+  <div class="card" id="authBox">
+    <div class="tabs">
+      <button type="button" id="tabMasuk" class="on">Masuk</button>
+      <button type="button" id="tabDaftar">Daftar</button>
+    </div>
+    <form id="form" novalidate>
+      <div id="namaBox" class="hidden">
+        <label for="nama">Nama</label>
+        <input id="nama" type="text" autocomplete="name">
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
+      <button class="btn" id="submitBtn" type="submit">Masuk</button>
+      <p class="msg" id="msg"></p>
+    </form>
+  </div>
+
+  <div id="appBox" class="hidden">
+
+    <div class="wrap">
+  <img class="banner" src="https://i.supaimg.com/785859d5-1ee4-4060-81d6-d32a04d0e580/146dbf09-1de2-4849-8515-94f3ee09d67d.jpg" alt="Vanza Topup">
+
+    <nav class="nav">
+  <a href="#secAkun"><span>🏠</span>Beranda</a>
+  <a href="#secPesan"><span>🛒</span>Pesan</a>
+  <a href="#secRiwayat"><span>🧾</span>Riwayat</a>
+  <a href="#adminBox" class="navAdmin"><span>🛠️</span>Admin</a>
+  <a href="https://t.me/Digital_produk_09" target="_blank" rel="noopener noreferrer"><span>💬</span>Bantuan</a>
+    </nav>
+    
+    <div class="card">
+      <p class="hello" id="halo"></p>
+      <span class="badge hidden" id="adminBadge">Admin</span>
+      <div style="margin-top:14px">
+        <div class="row"><span>Email</span><b id="akunEmail"></b></div>
+        <div class="row"><span>Saldo</span><b id="akunSaldo"></b></div>
+      </div>
+      <button class="btn ghost" id="keluarBtn" type="button">Keluar</button>
+    </div>
+
+    <div class="card hidden" id="adminBox">
+      <h2>Panel admin</h2>
+      <div class="tabs">
+        <button type="button" id="tabPesanan" class="on">Pesanan</button>
+        <button type="button" id="tabProduk">Produk</button>
+      </div>
+      <div id="panePesanan">
+        <label for="filterStatus">Tampilkan</label>
+        <select id="filterStatus">
+          <option value="">Semua status</option>
+          <option value="pending">Menunggu</option>
+          <option value="diproses">Diproses</option>
+          <option value="sukses">Sukses</option>
+          <option value="gagal">Gagal</option>
+        </select>
+        <p class="msg" id="orderMsg"></p>
+        <div id="adminOrders"></div>
+      </div>
+      <div id="paneProduk" class="hidden">
+        <div id="adminProduk"></div>
+        <h3>Tambah produk</h3>
+        <input id="npGame" type="text" placeholder="Game, contoh: Mobile Legends">
+        <input id="npNama" type="text" placeholder="Produk, contoh: 86 Diamonds" style="margin-top:8px">
+        <input id="npHarga" type="number" inputmode="numeric" placeholder="Harga, contoh: 20000" style="margin-top:8px">
+        <button class="btn" id="npBtn" type="button">Tambah produk</button>
+        <button class="btn ghost" id="seedBtn" type="button">Isi produk contoh</button>
+        <p class="msg" id="seedMsg"></p>
+      </div>
+    </div>
+
+    <div class="card" id="secPesan">
+      <h2>Pilih produk</h2>
+      <div id="produkList"></div>
+      <label for="idGame">ID game</label>
+      <input id="idGame" type="text" inputmode="text" placeholder="Contoh: 12345678 (1234)">
+      <p class="muted" id="pilihanInfo" style="margin-top:12px">Belum ada produk dipilih.</p>
+      <span class="qris-label">Scan QRIS untuk pembayaran</span>
+      <img src="https://i.supaimg.com/785859d5-1ee4-4060-81d6-d32a04d0e580/2c6b00e1-e4fc-485c-a2f1-96b80f36cd8d.jpg" alt="qris">
+      <label for="buktiTf" style="margin-top:12px">Upload Bukti Transfer (Wajib PNG)</label>
+      <input id="buktiTf" type="file" accept="image/png">
+      <button class="btn" id="pesanBtn" type="button">Kirim pesanan</button>
+      <a class="btn tg" href="https://t.me/Digital_produk_09" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 13.5 1.9 12c-1-.3-1-1 .2-1.5L20.5 3.3c.8-.3 1.6.2 1.4 1z"/></svg>
+        Hubungi Admin via Telegram
+      </a>
+      <p class="muted" style="margin-top:12px">Ada kendala saat memesan? Hubungi admin lewat Telegram.</p>
+      <p class="msg" id="pesanMsg"></p>
+    </div>
+
+    <div class="card" id="secRiwayat">
+      <h2>Riwayat pesanan</h2>
+      <div id="riwayat"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, getDocs, updateDoc, deleteDoc, collection, query, where, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDxsG6VMybg6QeXZGV6PY0-1dtxpvdPYeM",
+  authDomain: "vanza-topup.firebaseapp.com",
+  projectId: "vanza-topup",
+  storageBucket: "vanza-topup.firebasestorage.app",
+  messagingSenderId: "572902067120",
+  appId: "1:572902067120:web:4cbf733c14a09dad1da475"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+let modeDaftar = false;
+let namaBaru = "";
+let produk = [];
+let dipilih = null;
+let isAdmin = false;
+
+/* ---------- Masuk dan daftar ---------- */
+function setMode(daftar) {
+  modeDaftar = daftar;
+  $("tabMasuk").classList.toggle("on", !daftar);
+  $("tabDaftar").classList.toggle("on", daftar);
+  $("namaBox").classList.toggle("hidden", !daftar);
+  $("submitBtn").textContent = daftar ? "Daftar" : "Masuk";
+  $("pass").autocomplete = daftar ? "new-password" : "current-password";
+  $("msg").textContent = "";
+}
+$("tabMasuk").onclick = () => setMode(false);
+$("tabDaftar").onclick = () => setMode(true);
+
+const pesanError = {
+  "auth/email-already-in-use": "Email sudah terdaftar. Pilih Masuk.",
+  "auth/invalid-email": "Format email tidak valid.",
+  "auth/weak-password": "Password minimal 6 karakter.",
+  "auth/invalid-credential": "Email atau password salah.",
+  "auth/user-not-found": "Email atau password salah.",
+  "auth/wrong-password": "Email atau password salah.",
+  "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi nanti.",
+  "auth/network-request-failed": "Tidak ada koneksi internet."
+};
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  const pass = $("pass").value;
+  const nama = $("nama").value.trim();
+  $("msg").textContent = "";
+  if (!email || !pass) { $("msg").textContent = "Isi email dan password."; return; }
+  if (modeDaftar && !nama) { $("msg").textContent = "Isi nama kamu."; return; }
+  $("submitBtn").disabled = true;
+  try {
+    if (modeDaftar) {
+      namaBaru = nama;
+      await createUserWithEmailAndPassword(auth, email, pass);
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (err) {
+    $("msg").textContent = pesanError[err.code] || ("Gagal: " + err.code);
+  }
+  $("submitBtn").disabled = false;
+});
+
+$("keluarBtn").onclick = () => signOut(auth);
+
+/* ---------- Produk ---------- */
+async function loadProduk() {
+  const snap = await getDocs(collection(db, "products"));
+  produk = snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .filter((p) => p.nama && p.harga && p.aktif !== false);
+  dipilih = null;
+  $("pilihanInfo").textContent = "Belum ada produk dipilih.";
+  renderProduk();
+}
+
+function renderProduk() {
+  const box = $("produkList");
+  box.replaceChildren();
+  if (!produk.length) {
+    box.append(el("p", "muted", "Belum ada produk. Admin bisa mengisinya lewat Menu admin."));
+    return;
+  }
+  const grup = {};
+  produk.forEach((p) => {
+    const g = p.game || "Lainnya";
+    (grup[g] = grup[g] || []).push(p);
+  });
+  Object.keys(grup).forEach((g) => {
+    box.append(el("h3", "", g));
+    const grid = el("div", "grid");
+    grup[g].sort((a, b) => a.harga - b.harga).forEach((p) => {
+      const b = el("button", "item");
+      b.type = "button";
+      b.append(el("span", "iname", p.nama), el("span", "iprice", rupiah(p.harga)));
+      b.onclick = () => {
+        dipilih = p;
+        document.querySelectorAll(".item").forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+        $("pilihanInfo").textContent = g + " - " + p.nama + " (" + rupiah(p.harga) + ")";
+      };
+      grid.append(b);
+    });
+    box.append(grid);
+  });
+}
+
+const contoh = [
+  ["Ml-86", "Mobile Legends", "86 Diamonds", 20000],
+  ["ml-172", "Mobile Legends", "172 Diamonds", 40000],
+  ["ml-257", "Mobile Legends", "257 Diamonds", 60000],
+  ["ff-70", "Free Fire", "70 Diamonds", 10000],
+  ["ff-140", "Free Fire", "140 Diamonds", 20000],
+  ["pubg-60", "PUBG Mobile", "60 UC", 15000],
+  ["pubg-325", "PUBG Mobile", "325 UC", 75000]
+];
+
+$("seedBtn").onclick = async () => {
+  $("seedMsg").className = "msg";
+  $("seedMsg").textContent = "";
+  $("seedBtn").disabled = true;
+  try {
+    const batch = writeBatch(db);
+    contoh.forEach(([id, game, nama, harga]) => {
+      batch.set(doc(db, "products", id), { game, nama, harga, aktif: true });
+    });
+    await batch.commit();
+    $("seedMsg").className = "msg ok";
+    $("seedMsg").textContent = "Produk contoh tersimpan.";
+    await muatProdukSemua();
+  } catch (err) {
+    $("seedMsg").textContent = "Gagal: " + err.code;
+  }
+  $("seedBtn").disabled = false;
+};
+
+/* ---------- Pesanan ---------- */
+$("pesanBtn").onclick = async () => {
+  const msg = $("pesanMsg");
+  msg.className = "msg";
+  msg.textContent = "";
+  const idGame = $("idGame").value.trim();
+  const file = $("buktiTf").files[0];
+  if (!dipilih) { msg.textContent = "Pilih produk dulu."; return; }
+  if (!idGame) { msg.textContent = "Isi ID game."; return; }
+  if (!file) { msg.textContent = "Upload bukti transfer dulu."; return; }
+  $("pesanBtn").disabled = true;
+  try {
+    let bukti = await kompres(file, 900, 0.6);
+    if (bukti.length > 700000) bukti = await kompres(file, 700, 0.4);
+    await addDoc(collection(db, "orders"), {
+      uid: auth.currentUser.uid,
+      produkId: dipilih.id,
+      game: dipilih.game || "Lainnya",
+      produk: dipilih.nama,
+      harga: dipilih.harga,
+      idGame,
+      bukti,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+    msg.className = "msg ok";
+    msg.textContent = "Pesanan dan bukti transfer terkirim. Status: menunggu.";
+    $("idGame").value = "";
+    $("buktiTf").value = "";
+    await loadRiwayat();
+  } catch (err) {
+    msg.textContent = err.message === "gambar" ? "File harus berupa gambar." : "Gagal kirim pesanan: " + err.code;
+  }
+  $("pesanBtn").disabled = false;
+};
+
+const labelStatus = { pending: "Menunggu", diproses: "Diproses", sukses: "Sukses", gagal: "Gagal" };
+
+async function loadRiwayat() {
+  const box = $("riwayat");
+  box.replaceChildren();
+  const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", auth.currentUser.uid)));
+  const list = snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  if (!list.length) {
+    box.append(el("p", "muted", "Belum ada pesanan."));
+    return;
+  }
+  list.forEach((o) => {
+    const row = el("div", "order");
+    row.append(el("span", "st", labelStatus[o.status] || o.status));
+    row.append(el("b", "", o.game + " - " + o.produk));
+    const tgl = o.createdAt ? o.createdAt.toDate().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+    row.append(el("small", "", "ID " + o.idGame + " | " + rupiah(o.harga) + (tgl ? " | " + tgl : "")));
+    if (o.bukti) row.append(el("small", "", "Bukti transfer sudah dikirim"));
+    box.append(row);
+  });
+}
+
+/* ---------- Kompres gambar bukti ---------- */
+function kompres(file, maks, mutu) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const skala = Math.min(1, maks / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * skala);
+      c.height = Math.round(img.height * skala);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", mutu));
+    };
+    img.onerror = () => reject(new Error("gambar"));
+    img.src = url;
+  });
+}
+
+/* ---------- Panel admin ---------- */
+function bukaTab(pesanan) {
+  $("tabPesanan").classList.toggle("on", pesanan);
+  $("tabProduk").classList.toggle("on", !pesanan);
+  $("panePesanan").classList.toggle("hidden", !pesanan);
+  $("paneProduk").classList.toggle("hidden", pesanan);
+}
+$("tabPesanan").onclick = () => bukaTab(true);
+$("tabProduk").onclick = () => bukaTab(false);
+$("filterStatus").onchange = () => renderAdminOrders();
+
+const fmtTgl = (t) => t ? t.toDate().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+let semuaOrder = [];
+let petaUser = {};
+
+async function loadAdminOrders() {
+  const [os, us] = await Promise.all([getDocs(collection(db, "orders")), getDocs(collection(db, "users"))]);
+  petaUser = {};
+  us.docs.forEach((d) => { petaUser[d.id] = d.data(); });
+  semuaOrder = os.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  renderAdminOrders();
+}
+
+function renderAdminOrders() {
+  const box = $("adminOrders");
+  box.replaceChildren();
+  const f = $("filterStatus").value;
+  const list = semuaOrder.filter((o) => !f || o.status === f);
+  if (!list.length) { box.append(el("p", "muted", "Tidak ada pesanan.")); return; }
+  list.forEach((o) => {
+    const u = petaUser[o.uid] || {};
+    const row = el("div", "order");
+    row.append(el("span", "st", labelStatus[o.status] || o.status));
+    row.append(el("b", "", o.game + " - " + o.produk));
+    row.append(el("small", "", (u.nama || "Tanpa nama") + " (" + (u.email || o.uid) + ")"));
+    row.append(el("small", "", "ID game " + o.idGame + " | " + rupiah(o.harga) + " | " + fmtTgl(o.createdAt)));
+    if (o.bukti) {
+      const im = el("img", "bukti");
+      im.src = o.bukti;
+      im.alt = "Bukti pembayaran";
+      im.onclick = () => im.classList.toggle("besar");
+      row.append(im);
+    } else {
+      row.append(el("small", "", "Belum ada bukti pembayaran"));
+    }
+    const acts = el("div", "acts");
+    [["pending", "Menunggu"], ["diproses", "Diproses"], ["sukses", "Sukses"], ["gagal", "Gagal"]].forEach(([s, t]) => {
+      const b = el("button", "mini" + (s === "sukses" ? " ok" : ""), t);
+      b.type = "button";
+      b.disabled = o.status === s;
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await updateDoc(doc(db, "orders", o.id), { status: s });
+          o.status = s;
+          renderAdminOrders();
+          $("orderMsg").className = "msg ok";
+          $("orderMsg").textContent = "Berhasil: status pesanan diubah menjadi " + labelStatus[s] + ".";
+        } catch (err) {
+          $("orderMsg").className = "msg";
+          $("orderMsg").textContent = "Gagal ubah status: " + err.code;
+          b.disabled = false;
+        }
+      };
+      acts.append(b);
+    });
+    row.append(acts);
+    box.append(row);
+  });
+}
+
+async function muatProdukSemua() {
+  await loadAdminProduk();
+  await loadProduk();
+}
+
+async function jalankan(btn, fn) {
+  btn.disabled = true;
+  try {
+    await fn();
+    await muatProdukSemua();
+  } catch (err) {
+    alert("Gagal: " + err.code);
+    btn.disabled = false;
+  }
+}
+
+async function loadAdminProduk() {
+  const snap = await getDocs(collection(db, "products"));
+  const list = snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.game || "").localeCompare(b.game || "") || (a.harga || 0) - (b.harga || 0));
+  const box = $("adminProduk");
+  box.replaceChildren();
+  if (!list.length) { box.append(el("p", "muted", "Belum ada produk.")); return; }
+  list.forEach((p) => {
+    const aktif = p.aktif !== false;
+    const row = el("div", "order prow");
+    row.append(el("span", "st", aktif ? "Aktif" : "Nonaktif"));
+    row.append(el("b", "", (p.game || "?") + " - " + (p.nama || "(belum lengkap)")));
+    const acts = el("div", "acts");
+    const inp = el("input");
+    inp.type = "number";
+    inp.inputMode = "numeric";
+    inp.value = p.harga || "";
+    const simpan = el("button", "mini ok", "Simpan harga");
+    simpan.type = "button";
+    simpan.onclick = () => {
+      const h = Number(inp.value);
+      if (!h || h < 0) { alert("Isi harga yang benar."); return; }
+      jalankan(simpan, () => updateDoc(doc(db, "products", p.id), { harga: h }));
+    };
+    const tog = el("button", "mini", aktif ? "Nonaktifkan" : "Aktifkan");
+    tog.type = "button";
+    tog.onclick = () => jalankan(tog, () => updateDoc(doc(db, "products", p.id), { aktif: !aktif }));
+    const hapus = el("button", "mini bad", "Hapus");
+    hapus.type = "button";
+    hapus.onclick = () => {
+      if (confirm("Hapus produk ini?")) jalankan(hapus, () => deleteDoc(doc(db, "products", p.id)));
+  };
+    acts.append(inp, simpan, tog, hapus);
+    row.append(acts);
+    box.append(row);
+  });
+}
+
+$("npBtn").onclick = async () => {
+  const game = $("npGame").value.trim();
+  const nama = $("npNama").value.trim();
+  const harga = Number($("npHarga").value);
+  const m = $("seedMsg");
+  m.className = "msg";
+  m.textContent = "";
+  if (!game || !nama || !harga) { m.textContent = "Isi game, nama produk, dan harga."; return; }
+  try {
+    await addDoc(collection(db, "products"), { game, nama, harga, aktif: true });
+    m.className = "msg ok";
+    m.textContent = "Produk ditambahkan.";
+    ["npGame", "npNama", "npHarga"].forEach((i) => { $(i).value = ""; });
+    await muatProdukSemua();
+  } catch (err) {
+    m.textContent = "Gagal: " + err.code;
+  }
+};
+
+/* ---------- Status login ---------- */
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    $("appBox").classList.add("hidden");
+    $("authBox").classList.remove("hidden");
+    return;
+  }
+  try {
+    const ref = doc(db, "users", user.uid);
+    let snap = await getDoc(ref);
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        nama: namaBaru || user.email.split("@")[0],
+        email: user.email,
+        saldo: 0,
+        createdAt: serverTimestamp()
+      });
+      snap = await getDoc(ref);
+    }
+    const data = snap.data();
+    isAdmin = (await getDoc(doc(db, "admins", user.uid))).exists();
+    $("halo").textContent = "Halo, " + data.nama;
+    $("akunEmail").textContent = user.email;
+    $("akunSaldo").textContent = rupiah(data.saldo);
+    $("adminBadge").classList.toggle("hidden", !isAdmin);
+    $("adminBox").classList.toggle("hidden", !isAdmin);
+    $("authBox").classList.add("hidden");
+    $("appBox").classList.remove("hidden");
+    await loadProduk();
+    await loadRiwayat();
+    if (isAdmin) {
+      await loadAdminOrders();
+      await loadAdminProduk();
+    }
+  } catch (err) {
+    $("msg").textContent = "Gagal memuat akun: " + err.code;
+    await signOut(auth);
+  }
+});
+</script>
+</body>
+</html>

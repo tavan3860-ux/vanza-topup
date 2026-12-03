@@ -150,9 +150,9 @@ html{scroll-behavior:smooth}
       <p class="muted" id="pilihanInfo" style="margin-top:12px">Belum ada produk dipilih.</p>
       <span class="qris-label">Scan QRIS untuk pembayaran</span>
       <img src="https://i.supaimg.com/785859d5-1ee4-4060-81d6-d32a04d0e580/2c6b00e1-e4fc-485c-a2f1-96b80f36cd8d.jpg" alt="qris">
-      <label for="buktiTf" style="margin-top:12px">Upload Bukti Transfer (Wajib PNG)</label>
-      <input id="buktiTf" type="file" accept="image/png">
-      <button class="btn" id="pesanBtn" type="button">Kirim pesanan</button>
+      <label for="buktiTf" class="hidden" style="margin-top:12px">Upload Bukti Transfer (Wajib PNG)</label>
+      <input id="buktiTf" class="hidden" type="file" accept="image/png">
+      <button class="btn hidden" id="pesanBtn" type="button">Kirim pesanan</button>
       <a class="btn tg" href="https://t.me/Digital_produk_09" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 13.5 1.9 12c-1-.3-1-1 .2-1.5L20.5 3.3c.8-.3 1.6.2 1.4 1z"/></svg>
         Hubungi Admin via Telegram
@@ -520,7 +520,7 @@ async function loadAdminProduk() {
     hapus.type = "button";
     hapus.onclick = () => {
       if (confirm("Hapus produk ini?")) jalankan(hapus, () => deleteDoc(doc(db, "products", p.id)));
-  };
+    };
     acts.append(inp, simpan, tog, hapus);
     row.append(acts);
     box.append(row);
@@ -588,3 +588,4 @@ onAuthStateChanged(auth, async (user) => {
 </script>
 </body>
 </html>
+    
